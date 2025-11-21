@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wonder Security</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+   <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-text">
+                    <h1 style="font-size: 2rem;">🛡️ WonderSafety</h1>
+                    <p>Shine Your Eye's Online</p>
+                </div>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar">WS</div>
+                <div class="user-name">Welcome to WonderSafety</div>
+            </div>
+        </div>
+    </div>
+</header>
+    
+    <div class="container" style="margin-top: 100px; padding: 20px;">
+        <div class="game-container">
+            <div class="sidebar">
+                <div class="progress-container">
+                    <div class="progress-title">
+                        <span>Your Progress</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <span>Level</span>
+                        <span class="stat-value" id="user-level">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Experience Point</span>
+                        <span class="stat-value" id="user-xp">0/100</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Streak</span>
+                        <span class="stat-value" id="user-streak">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Correct</span>
+                        <span class="stat-value" id="user-correct">0%</span>
+                    </div>
+                </div>
+                
+                <div class="badges">
+                    <div class="badges-title">Your Badges</div>
+                    <div class="badge-grid">
+                        <div class="badge" data-tooltip="Phishing Expert">
+                            <i class="fas fa-fish"></i>
+                            <div class="badge-tooltip">Phishing Expert</div>
+                        </div>
+                        <div class="badge" data-tooltip="Password Master">
+                            <i class="fas fa-key"></i>
+                            <div class="badge-tooltip">Password Master</div>
+                        </div>
+                        <div class="badge" data-tooltip="WiFi Guardian">
+                            <i class="fas fa-wifi"></i>
+                            <div class="badge-tooltip">WiFi Guardian</div>
+                        </div>
+                        <div class="badge" data-tooltip="Social Media Pro">
+                            <i class="fas fa-thumbs-up"></i>
+                            <div class="badge-tooltip">Social Media Pro</div>
+                        </div>
+                        <div class="badge" data-tooltip="Malware Fighter">
+                            <i class="fas fa-bug"></i>
+                            <div class="badge-tooltip">Malware Fighter</div>
+                        </div>
+                        <div class="badge" data-tooltip="Data Defender">
+                            <i class="fas fa-database"></i>
+                            <div class="badge-tooltip">Data Defender</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="game-header">
+                    <div class="game-title">Scenario Challenge</div>
+                    <div class="difficulty">
+                        <div class="difficulty-label">Difficulty:</div>
+                        <div class="difficulty-badge" id="difficulty-badge">Beginner</div>
+                    </div>
+                </div>
+                
+                <div class="scenario-container">
+                    <div class="scenario" id="scenario">
+                        <div class="scenario-header">
+                            <div class="scenario-title" id="scenario-title"></div>
+                            <div class="scenario-icon">
+                                <i class="fas" id="scenario-icon"></i>
+                            </div>
+                        </div>
+                        <div class="scenario-content" id="scenario-content"></div>
+                        
+                        <div class="options" id="options">
+                        </div>
+                        
+                        <div class="feedback correct" id="correct-feedback">
+                            <div class="feedback-title">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Correct!</span>
+                            </div>
+                            <div class="feedback-text" id="correct-feedback-text"></div>
+                        </div>
+                        
+                        <div class="feedback incorrect" id="incorrect-feedback">
+                            <div class="feedback-title">
+                                <i class="fas fa-times-circle"></i>
+                                <span>Incorrect</span>
+                            </div>
+                            <div class="feedback-text" id="incorrect-feedback-text"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="actions">
+                    <button class="btn btn-outline" id="hint-btn">
+                        <i class="fas fa-lightbulb"></i>
+                        Get Hint
+                    </button>
+                    <button class="btn btn-primary btn-disabled" id="next-btn" disabled>
+                        <span>Check Answer</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="ai-assistant">
+                    <div class="ai-header">
+                        <div class="ai-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <div class="ai-title">WonderSafety Assistant</div>
+                            <div class="ai-subtitle">Your personalized security coach</div>
+                        </div>
+                    </div>
+                    <div class="ai-message" id="ai-message">
+                        Welcome to WonderSafety! I'll be your guide through cybersecurity challenges. Ready to test your knowledge and learn how to stay safe online?
+                    </div>
+                    <div class="ai-typing" id="ai-typing" style="display: none;">
+                        <span>WonderSafety is thinking</span>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="level-up" id="level-up">
+        <div class="level-up-content">
+            <div class="level-up-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="level-up-title">Level Up!</div>
+            <div class="level-up-subtitle">You've reached Level <span id="new-level">2</span></div>
+            <button class="btn btn-primary" id="continue-btn">
+                Continue Your Journey
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
